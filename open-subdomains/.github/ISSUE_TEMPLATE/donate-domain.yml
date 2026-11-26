@@ -1,0 +1,15 @@
+name: Donate a domain / تبرع بدومين
+description: Offer a domain to the pool
+labels: [donation]
+body:
+  - type: input
+    id: domain
+    attributes: { label: Domain you own }
+    validations: { required: true }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - { label: "I own this domain and have read DONOR.md", required: true }
+        - { label: "I understand it can be suspended if abused", required: true }

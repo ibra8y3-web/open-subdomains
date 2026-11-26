@@ -1,0 +1,18 @@
+name: Report abuse / بلاغ إساءة
+description: Phishing, malware, spam, scams, illegal content on a subdomain
+labels: [report-abuse]
+body:
+  - type: input
+    id: sub
+    attributes: { label: "Subdomain (e.g. name.example.org)", }
+    validations: { required: true }
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options: [Phishing, Malware, Spam, Scam / fraud, Illegal content, Impersonation, Other]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes: { label: "Details and evidence (links, screenshots). Do NOT visit suspicious pages without care." }
+    validations: { required: true }
