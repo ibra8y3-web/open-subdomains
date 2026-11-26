@@ -1,0 +1,28 @@
+name: DNS preview (no changes are applied)
+# PREVIEW ONLY. There is deliberately no "push" step in this repo yet.
+# Needs a repository secret CLOUDFLARE_API_TOKEN (Zone:DNS:Edit on donated zones). Skipped if absent.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/validate.py --root .
+      - run: python3 scripts/build_dnsconfig.py . dnsconfig.js && cat dnsconfig.js
+      - name: Install DNSControl
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          go install github.com/DNSControl/dnscontrol/v4@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+      - name: Preview
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          echo '{"cloudflare":{"TYPE":"CLOUDFLAREAPI","apitoken":"$CLOUDFLARE_API_TOKEN"}}' > creds.json
+          dnscontrol preview --config dnsconfig.js --creds creds.json

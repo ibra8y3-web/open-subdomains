@@ -1,0 +1,4 @@
+{
+  "owner": { "github": "alice" },
+  "records": { "CNAME": "alice.github.io" }
+}

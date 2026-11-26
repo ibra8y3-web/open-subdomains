@@ -1,0 +1,27 @@
+name: Validate PR
+# pull_request_target: runs the TRUSTED validator from the main branch.
+# The PR code is checked out as DATA only and is never executed.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          path: pr
+          persist-credentials: false
+      - name: Validate
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: python3 base/scripts/validate.py --root pr --base-root base --author "$PR_AUTHOR"
