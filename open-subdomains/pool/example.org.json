@@ -1,7 +1,0 @@
-{
-  "domain": "example.org",
-  "donor": { "github": "ibra8y3-web" },
-  "status": "demo",
-  "dns_provider": "cloudflare",
-  "notes": "DEMO ONLY. example.org is a placeholder. Replace with a real donated domain."
-}
